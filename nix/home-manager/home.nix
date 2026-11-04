@@ -43,6 +43,8 @@
           #     xxx
           # '';
 
+          services.kdeconnect.enable = true;
+
           # Tray icon for mounting usb sticks / sd cards
           services.udiskie = {
             enable = true;
