@@ -15,6 +15,7 @@
         self.nixosModules.graphical
         self.nixosModules.frameworkHardware
         self.nixosModules.niri
+        self.nixosModules.kde
       ];
 
       # Enable flakes
@@ -24,24 +25,24 @@
       ];
       # Allow proprietary packages
       nixpkgs.config.allowUnfree = true;
+      nixpkgs.config.permittedInsecurePackages = [
+        "firefox-esr-140-bin-unwrapped-140.17.0esr"
+      ];
 
       networking.hostName = "framework";
 
       boot = {
-        initrd.systemd.enable = true;
-
         # Map encrypted drive correctly
         initrd.luks.devices."luks-2112056d-9ba3-4e2f-8df3-3921cffbe90b".device =
           "/dev/disk/by-uuid/2112056d-9ba3-4e2f-8df3-3921cffbe90b";
 
         # Fancy boot animation
         plymouth = {
-          enable = true;
+          enable = false;
         };
 
         # Enable "Silent Boot"
         consoleLogLevel = 0;
-        initrd.verbose = false;
         kernelParams = [
           "quiet"
           "splash"
@@ -64,6 +65,16 @@
         extraModprobeConfig = ''
           options v4l2loopback devices=1 video_nr=1 card_label="OBS Cam" exclusive_caps=1
         '';
+      };
+
+      services.displayManager.defaultSession = "plasma";
+      users.users.jenny = {
+        isNormalUser = true;
+        extraGroups = [
+          "networkmanager"
+        ];
+        shell = pkgs.bash;
+        createHome = true;
       };
 
       # Enable networking
@@ -131,6 +142,7 @@
         prismlauncher
         # lutris
         libreoffice
+        zotero
       ];
 
       # allow hibernation or hybrid sleep

@@ -160,7 +160,7 @@
         })
 
         # OCR
-        gnome-frog
+        # gnome-frog
 
         godot
       ];

@@ -158,12 +158,17 @@
           # basic configuration of git, please change to your own
           programs.git = {
             enable = true;
-            userName = "Elias Eskelinen";
-            userEmail = "git@eliaseskelinen.fi";
-            signing = {
-              signByDefault = true;
-              format = "ssh";
-              key = "~/.ssh/id_rsa.pub";
+            settings = {
+              user = {
+                name = "Elias Eskelinen";
+                email = "git@eliaseskelinen.fi";
+              };
+              signing = {
+                signByDefault = true;
+                format = "ssh";
+                key = "~/.ssh/id_rsa.pub";
+              };
+
             };
           };
           programs.jujutsu = {

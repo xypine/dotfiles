@@ -136,6 +136,7 @@
       # List packages installed in system profile. To search, run:
       # $ nix search wget
       environment.systemPackages = with pkgs; [
+        ncdu
         nh
         nil
         git

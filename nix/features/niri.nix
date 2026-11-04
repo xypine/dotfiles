@@ -37,11 +37,11 @@ in
           spawn-at-startup = [
             "dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=niri"
 
-            (lib.getExe self'.packages.myNoctalia)
+            # (lib.getExe self'.packages.myNoctalia)
             # "${lib.getExe pkgs.noctalia-qs} -c '${lib.getExe self'.packages.myNoctalia}'"
             "wl-paste --watch cliphist store"
             "wl-paste --type image --watch cliphist store"
-            "${lib.getExe pkgs.swayidle} -w before-sleep '${lib.getExe self'.packages.myNoctalia} ipc call lockScreen lock'"
+            # "${lib.getExe pkgs.swayidle} -w before-sleep '${lib.getExe self'.packages.myNoctalia} ipc call lockScreen lock'"
           ];
 
           xwayland-satellite.path = lib.getExe pkgs.xwayland-satellite;
@@ -116,7 +116,7 @@ in
             # Basics
             "Mod+Return".spawn-sh = lib.getExe pkgs.alacritty;
             "Mod+Shift+Q".close-window = { };
-            "Mod+D".spawn-sh = "${lib.getExe self'.packages.myNoctalia} ipc call launcher toggle";
+            # "Mod+D".spawn-sh = "${lib.getExe self'.packages.myNoctalia} ipc call launcher toggle";
 
             # Using rofi for cliphist/calc since they are specialized menus.
             # If myNoctalia supports these, you can swap the commands out!
