@@ -30,11 +30,9 @@
       ];
 
       boot = {
-        initrd.systemd.enable = true;
-
         # Fancy boot animation
         plymouth = {
-          enable = true;
+          enable = false;
           # theme = "rings";
           # themePackages = with pkgs; [
           #   # By default we would install all themes
@@ -46,7 +44,6 @@
 
         # Enable "Silent Boot"
         consoleLogLevel = 0;
-        initrd.verbose = false;
         kernelParams = [
           "quiet"
           "splash"
