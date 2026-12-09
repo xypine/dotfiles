@@ -146,20 +146,44 @@
       # };
 
       # Local LLM backend
-      services.llama-cpp = {
-        enable = true;
-        settings = {
-          host = "0.0.0.0";
-          port = 1331;
-          models-dir = "/mnt/fast/llama";
-          flash-attn = "on";
-          cache-type-k = "q8_0";
-          cache-type-v = "q8_0";
+      services.llama-cpp =
+        let
+          llamaPresets = pkgs.writeText "llama-presets.ini" ''
+            version = 1
+
+            [*]
+            flash-attn = on
+            cache-type-k = q8_0
+            cache-type-v = q8_0
+            cache-reuse = 256
+            spec-type = ngram-mod
+
+            [Ternary-Bonsai-2.5-27B-Q2_0]
+            mmproj = /mnt/fast/llama/Ternary-Bonsai-2.5-27B-Q2_0/Ternary-Bonsai-2.5-27B-mmproj-BF16.gguf
+            spec-type = draft-mtp
+
+            [bge-m3-Q8_0]
+            embeddings = true
+            cache-type-k = f16
+            cache-type-v = f16
+            spec-type = none
+          '';
+        in
+        {
+          enable = true;
+          settings = {
+            host = "0.0.0.0";
+            port = 1331;
+            models-dir = "/mnt/fast/llama";
+            models-preset = "${llamaPresets}";
+            models-memory-margin = 1024;
+            sleep-idle-seconds = 900;
+            metrics = true;
+          };
+          package = inputs.llama-cpp.packages.${pkgs.stdenv.hostPlatform.system}.rocm.override {
+            rocmGpuTargets = "gfx1101"; # RX 7800 XT (Navi 32)
+          };
         };
-        package = inputs.llama-cpp.packages.${pkgs.stdenv.hostPlatform.system}.rocm.override {
-          rocmGpuTargets = "gfx1101"; # RX 7800 XT (Navi 32)
-        };
-      };
 
       # # Snapcast client listening to pc
       # systemd.user.services.snapclient-local = {
