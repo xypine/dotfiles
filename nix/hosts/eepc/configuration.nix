@@ -152,6 +152,9 @@
           host = "0.0.0.0";
           port = 1331;
           models-dir = "/mnt/fast/llama";
+          flash-attn = "on";
+          cache-type-k = "q8_0";
+          cache-type-v = "q8_0";
         };
         package = inputs.llama-cpp.packages.${pkgs.stdenv.hostPlatform.system}.rocm.override {
           rocmGpuTargets = "gfx1101"; # RX 7800 XT (Navi 32)
