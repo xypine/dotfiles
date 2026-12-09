@@ -153,7 +153,9 @@
           port = 1331;
           models-dir = "/mnt/fast/llama";
         };
-        package = (pkgs.llama-cpp-rocm);
+        package = inputs.llama-cpp.packages.${pkgs.stdenv.hostPlatform.system}.rocm.override {
+          rocmGpuTargets = "gfx1101"; # RX 7800 XT (Navi 32)
+        };
       };
 
       # # Snapcast client listening to pc
