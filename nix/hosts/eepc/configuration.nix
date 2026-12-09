@@ -152,11 +152,28 @@
             version = 1
 
             [*]
+            device = Vulkan0
+            parallel = 2
             flash-attn = on
             cache-type-k = q8_0
             cache-type-v = q8_0
             cache-reuse = 256
             spec-type = ngram-mod
+
+            [Inkling-2-Mini-UD-IQ3_XXS]
+            spec-type = draft-dspark
+            spec-draft-model = /mnt/fast/llama/.drafts/dspark-Inkling-2-Mini-Q8_0.gguf
+            spec-draft-n-max = 3
+
+            [Inkling-2-Mini-UD-IQ4_XS]
+            spec-type = draft-dspark
+            spec-draft-model = /mnt/fast/llama/.drafts/dspark-Inkling-2-Mini-Q8_0.gguf
+            spec-draft-n-max = 3
+
+            [Qwen4-35B-A3B-UD-IQ3_XXS]
+            spec-type = draft-dflash2
+            spec-draft-model = /mnt/fast/llama/.drafts/dflash-Qwen4-35B-A3B-Q8_0.gguf
+            spec-draft-n-max = 7
 
             [Ternary-Bonsai-2.5-27B-Q2_0]
             mmproj = /mnt/fast/llama/Ternary-Bonsai-2.5-27B-Q2_0/Ternary-Bonsai-2.5-27B-mmproj-BF16.gguf
@@ -180,10 +197,21 @@
             sleep-idle-seconds = 900;
             metrics = true;
           };
-          package = inputs.llama-cpp.packages.${pkgs.stdenv.hostPlatform.system}.rocm.override {
-            rocmGpuTargets = "gfx1101"; # RX 7800 XT (Navi 32)
-          };
+          # Build both Vulkan (RADV) and ROCm (gfx1101 + all FA quants) into one
+          # binary so switching backends is a 1-line `device = Vulkan0|ROCm0` toggle.
+          package =
+            (inputs.llama-cpp.packages.${pkgs.stdenv.hostPlatform.system}.rocm.override {
+              rocmGpuTargets = "gfx1101"; # RX 7800 XT (Navi 32)
+              useVulkan = true;
+            }).overrideAttrs
+              (old: {
+                cmakeFlags = (old.cmakeFlags or [ ]) ++ [
+                  (lib.cmakeBool "GGML_CUDA_FA_ALL_QUANTS" true)
+                ];
+              });
         };
+      systemd.services.llama-cpp.environment.VK_DRIVER_FILES =
+        "/run/opengl-driver/share/vulkan/icd.d/radeon_icd.x86_64.json";
 
       # # Snapcast client listening to pc
       # systemd.user.services.snapclient-local = {
