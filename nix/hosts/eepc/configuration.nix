@@ -8,6 +8,31 @@
       config,
       ...
     }:
+    let
+      # Secret-safe Home Assistant MCP wrapper pointing at the Tailscale `homeassistant` node.
+      # Reads the Long-Lived Access Token at runtime from /var/lib/llama-cpp/ha-token (0640 llm:llm-workspace).
+      haMcpWrapper = pkgs.writeShellScriptBin "ha-mcp-wrapper" ''
+        set -euo pipefail
+        token_file="/var/lib/llama-cpp/ha-token"
+        if [ ! -r "$token_file" ]; then
+          echo "ha-mcp-wrapper: missing or unreadable $token_file" >&2
+          exit 1
+        fi
+        export HOMEASSISTANT_URL="http://homeassistant:8123"
+        export HOMEASSISTANT_TOKEN="$(${pkgs.coreutils}/bin/tr -d '\r\n' < "$token_file")"
+        exec ${pkgs.python3Packages.ha-mcp}/bin/ha-mcp "$@"
+      '';
+
+      mcpServersJson = builtins.toJSON {
+        mcpServers = {
+          homeassistant = {
+            command = "${haMcpWrapper}/bin/ha-mcp-wrapper";
+          };
+        };
+      };
+
+      llamaMcpConfig = pkgs.writeText "llama-mcp.json" mcpServersJson;
+    in
     {
       # Enable flakes
       nix.settings.experimental-features = [
@@ -196,6 +221,8 @@
             models-memory-margin = 1024;
             sleep-idle-seconds = 900;
             metrics = true;
+            api-key-file = "/var/lib/llama-cpp/api-keys.txt";
+            mcp-servers-config = "${llamaMcpConfig}";
           };
           # Build both Vulkan (RADV) and ROCm (gfx1101 + all FA quants) into one
           # binary so switching backends is a 1-line `device = Vulkan0|ROCm0` toggle.
@@ -210,8 +237,26 @@
                 ];
               });
         };
-      systemd.services.llama-cpp.environment.VK_DRIVER_FILES =
-        "/run/opengl-driver/share/vulkan/icd.d/radeon_icd.x86_64.json";
+      systemd.tmpfiles.rules = [
+        "d /var/lib/llama-cpp 2750 llm llm-workspace -"
+        "z /var/lib/llama-cpp 2750 llm llm-workspace -"
+      ];
+      systemd.services.llama-cpp = {
+        environment.VK_DRIVER_FILES =
+          "/run/opengl-driver/share/vulkan/icd.d/radeon_icd.x86_64.json";
+        preStart = ''
+          if [ ! -s /var/lib/llama-cpp/api-keys.txt ]; then
+            umask 027
+            ${pkgs.openssl}/bin/openssl rand -hex 24 > /var/lib/llama-cpp/api-keys.txt
+          fi
+        '';
+        # Allow Python/C-extension JIT/trampolines used by stdio MCP servers like ha-mcp
+        serviceConfig.MemoryDenyWriteExecute = lib.mkForce false;
+      };
+      home-manager.users.elias.home.file.".gemini/config/mcp_config.json" = {
+        force = true;
+        text = mcpServersJson;
+      };
 
       # # Snapcast client listening to pc
       # systemd.user.services.snapclient-local = {
