@@ -20,6 +20,7 @@
         fi
         export HOMEASSISTANT_URL="http://homeassistant:8123"
         export HOMEASSISTANT_TOKEN="$(${pkgs.coreutils}/bin/tr -d '\r\n' < "$token_file")"
+        export ENABLE_TOOL_SEARCH=true
         exec ${pkgs.python3Packages.ha-mcp}/bin/ha-mcp "$@"
       '';
 
@@ -189,16 +190,19 @@
             spec-type = draft-dspark
             spec-draft-model = /mnt/fast/llama/.drafts/dspark-Inkling-2-Mini-Q8_0.gguf
             spec-draft-n-max = 3
+            fit-target = 2560
 
             [Inkling-2-Mini-UD-IQ4_XS]
             spec-type = draft-dspark
             spec-draft-model = /mnt/fast/llama/.drafts/dspark-Inkling-2-Mini-Q8_0.gguf
             spec-draft-n-max = 3
+            fit-target = 2560
 
             [Qwen4-35B-A3B-UD-IQ3_XXS]
             spec-type = draft-dflash2
             spec-draft-model = /mnt/fast/llama/.drafts/dflash-Qwen4-35B-A3B-Q8_0.gguf
             spec-draft-n-max = 7
+            fit-target = 2560
 
             [Ternary-Bonsai-2.5-27B-Q2_0]
             mmproj = /mnt/fast/llama/Ternary-Bonsai-2.5-27B-Q2_0/Ternary-Bonsai-2.5-27B-mmproj-BF16.gguf
@@ -251,7 +255,11 @@
           fi
         '';
         # Allow Python/C-extension JIT/trampolines used by stdio MCP servers like ha-mcp
-        serviceConfig.MemoryDenyWriteExecute = lib.mkForce false;
+        # and keep /var/lib/llama-cpp group-owned by llm-workspace so `elias` can read tokens/keys.
+        serviceConfig = {
+          Group = lib.mkForce "llm-workspace";
+          MemoryDenyWriteExecute = lib.mkForce false;
+        };
       };
       home-manager.users.elias.home.file.".gemini/config/mcp_config.json" = {
         force = true;
