@@ -172,6 +172,9 @@
             devenv
             nix-output-monitor
 
+            # LLM CLIs
+            antigravity-cli
+
             # Rootless container tooling (`docker` shims to rootless `podman`
             # only in `llm`'s profile, leaving `elias`'s Docker untouched)
             podman-compose
