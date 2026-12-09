@@ -55,6 +55,28 @@
 
       podmanPkg = config.virtualisation.podman.package;
 
+      llamaEnabled = config.services.llama-cpp.enable;
+      llamaPort = toString (config.services.llama-cpp.settings.port or 8080);
+      llamaApiKeyFile = config.services.llama-cpp.settings.api-key-file or null;
+
+      # Wrap `pi` so npm extension installs target a writable prefix and, when
+      # local llama.cpp is enabled on this host, preconfigure Pi's built-in
+      # `llama.cpp` router provider without putting the API key in the Nix store.
+      piWrapped = pkgs.writeShellScriptBin "pi" ''
+        set -euo pipefail
+        export NPM_CONFIG_PREFIX="''${NPM_CONFIG_PREFIX:-$HOME/.pi/npm}"
+        export PATH="$PATH:${lib.makeBinPath [ pkgs.nodejs ]}"
+        ${lib.optionalString llamaEnabled ''
+          export LLAMA_BASE_URL="''${LLAMA_BASE_URL:-http://127.0.0.1:${llamaPort}}"
+          ${lib.optionalString (llamaApiKeyFile != null) ''
+            if [ -z "''${LLAMA_API_KEY:-}" ] && [ -r ${lib.escapeShellArg llamaApiKeyFile} ]; then
+              export LLAMA_API_KEY="$(${pkgs.coreutils}/bin/head -n 1 ${lib.escapeShellArg llamaApiKeyFile} | ${pkgs.coreutils}/bin/tr -d '\r\n')"
+            fi
+          ''}
+        ''}
+        exec ${pkgs.pi-coding-agent}/bin/pi "$@"
+      '';
+
       starshipBase = builtins.fromTOML (builtins.readFile ../home-manager/starship_preset.toml);
     in
     {
@@ -172,8 +194,15 @@
             devenv
             nix-output-monitor
 
+            # Data & Python tooling
+            sqlite
+            duckdb
+            python3
+            uv
+
             # LLM CLIs
             antigravity-cli
+            piWrapped
 
             # Rootless container tooling (`docker` shims to rootless `podman`
             # only in `llm`'s profile, leaving `elias`'s Docker untouched)
@@ -223,6 +252,7 @@
             };
             loginShellInit = ''
               fish_add_path -g ~/.local/bin
+              set -gx UV_PYTHON_PREFERENCE only-system
               if set -q XDG_RUNTIME_DIR
                 set -gx DOCKER_HOST "unix://$XDG_RUNTIME_DIR/podman/podman.sock"
               end

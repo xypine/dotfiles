@@ -11,6 +11,7 @@
     let
       # Secret-safe Home Assistant MCP wrapper pointing at the Tailscale `homeassistant` node.
       # Reads the Long-Lived Access Token at runtime from /var/lib/llama-cpp/ha-token (0640 llm:llm-workspace).
+      haMcpPython = pkgs.python3.withPackages (ps: [ ps.ha-mcp ]);
       haMcpWrapper = pkgs.writeShellScriptBin "ha-mcp-wrapper" ''
         set -euo pipefail
         token_file="/var/lib/llama-cpp/ha-token"
@@ -18,10 +19,11 @@
           echo "ha-mcp-wrapper: missing or unreadable $token_file" >&2
           exit 1
         fi
-        export HOMEASSISTANT_URL="http://homeassistant:8123"
+        export HOMEASSISTANT_URL="http://homeassistant.collie-tone.ts.net:8123"
         export HOMEASSISTANT_TOKEN="$(${pkgs.coreutils}/bin/tr -d '\r\n' < "$token_file")"
         export ENABLE_TOOL_SEARCH=true
-        exec ${pkgs.python3Packages.ha-mcp}/bin/ha-mcp "$@"
+        export PYTHONPATH="${haMcpPython}/${pkgs.python3.sitePackages}''${PYTHONPATH:+:$PYTHONPATH}"
+        exec ${haMcpPython}/bin/ha-mcp "$@"
       '';
 
       mcpServersJson = builtins.toJSON {

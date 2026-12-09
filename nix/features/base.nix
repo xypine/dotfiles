@@ -226,7 +226,10 @@
       # secrets vault
       services.gnome.gnome-keyring.enable = true;
 
-      services.resolved.enable = true;
+      services.resolved = {
+        enable = true;
+        settings.Resolve.LLMNR = "false";
+      };
 
       # Mesh VPN
       services.tailscale.enable = true;
