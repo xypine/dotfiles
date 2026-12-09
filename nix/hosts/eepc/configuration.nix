@@ -152,7 +152,7 @@
             version = 1
 
             [*]
-            device = Vulkan0
+            device = ROCm0
             parallel = 2
             flash-attn = on
             cache-type-k = q8_0
