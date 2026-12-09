@@ -265,6 +265,10 @@
         force = true;
         text = mcpServersJson;
       };
+      home-manager.users.llm.home.file.".gemini/config/mcp_config.json" = {
+        force = true;
+        text = mcpServersJson;
+      };
 
       # # Snapcast client listening to pc
       # systemd.user.services.snapclient-local = {
