@@ -21,6 +21,7 @@
       imports = [
         self.nixosModules.base
         self.nixosModules.home
+        self.nixosModules.llm
         self.nixosModules.graphical
         self.nixosModules.eepcHardware
         self.nixosModules.kde
@@ -171,6 +172,7 @@
       # };
       # Snapcast client listening to homeassistant
       systemd.user.services.snapclient-ha = {
+        unitConfig.ConditionUser = "elias";
         wantedBy = [
           "default.target"
         ];

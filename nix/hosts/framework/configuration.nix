@@ -12,6 +12,7 @@
       imports = [
         self.nixosModules.base
         self.nixosModules.home
+        self.nixosModules.llm
         self.nixosModules.graphical
         self.nixosModules.frameworkHardware
         self.nixosModules.niri
@@ -274,6 +275,7 @@
       nix.settings.builders-use-substitutes = true;
 
       systemd.user.services.rclone-gdrive = {
+        unitConfig.ConditionUser = "elias";
         after = [ "network-online.target" ];
         wants = [ "network-online.target" ];
         wantedBy = [ "default.target" ];
