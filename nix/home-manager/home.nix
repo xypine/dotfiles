@@ -188,8 +188,8 @@
                 backend = "gpg";
                 key = "codesign@eliaseskelinen.fi";
               };
-              git = {
-                sign-on-push = true;
+              revsets = {
+                git-sign-on-push = "~signed() & mine()";
               };
             };
           };
