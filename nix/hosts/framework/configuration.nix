@@ -139,11 +139,11 @@
       # Misc packages
       environment.systemPackages = with pkgs; [
         nvtop
-        bitwig-studio
+        # bitwig-studio
         prismlauncher
         # lutris
         libreoffice
-        zotero
+        # zotero
       ];
 
       # allow hibernation or hybrid sleep

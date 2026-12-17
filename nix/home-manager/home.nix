@@ -141,7 +141,7 @@
             vesktop # discord with fixes
             tidal-hifi # tidal desktop client
             resources
-            slack
+            #slack
 
             # MPRIS support
             playerctl
