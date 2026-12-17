@@ -47,11 +47,13 @@ tooltip * {
   color: #d4be98;
 }
 
-#workspaces button.focused label {
+#workspaces button.focused label,
+#workspaces button.active label {
   color: #1d2021;
 }
 
-#workspaces button.focused {
+#workspaces button.focused,
+#workspaces button.active {
   background: rgba(104, 157, 106, 0.75);
 }
 
