@@ -174,6 +174,31 @@ let
           }
         ];
 
+        layer-rules = [
+          {
+            matches = [
+              { namespace = "^rofi$"; }
+            ];
+            geometry-corner-radius = 10;
+            background-effect = {
+              blur = true;
+              xray = false;
+            };
+          }
+          {
+            matches = [
+              { namespace = "^swaync-control-center$"; }
+              { namespace = "^swaync-notification-window$"; }
+              { namespace = "^waybar$"; }
+              { namespace = "^swayosd$"; }
+            ];
+            background-effect = {
+              blur = true;
+              xray = false;
+            };
+          }
+        ];
+
         # --- Key Bindings ---
         binds = {
           # Audio / Volume (with OSD)
