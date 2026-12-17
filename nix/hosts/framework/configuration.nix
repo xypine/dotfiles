@@ -150,7 +150,7 @@
       services.logind.settings.Login = {
         HandlePowerKey = "sleep";
         HandlePowerKeyLongPress = "poweroff";
-        HandleHibrenateKey = "sleep";
+        HandleHibernateKey = "sleep";
         # allow hibernation or hybrid sleep
         SleepOperation = "suspend-then-hibernate hybrid-sleep suspend hibernate";
       };
