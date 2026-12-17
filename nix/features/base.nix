@@ -170,8 +170,6 @@
             })
           '';
         })
-        # # Homegrown calendar
-        # inputs.olmonoko.packages."${pkgs.system}".olmonokod
         imagemagick
         docker-compose
       ];

@@ -73,7 +73,6 @@ tooltip * {
 #window,
 #power-profiles-daemon,
 #custom-scratchpad-indicator,
-#custom-calendar,
 #custom-notification {
   padding: 5px 5px;
   margin: 0 10px;
@@ -89,7 +88,6 @@ tooltip * {
 #window,
 #power-profiles-daemon,
 #custom-scratchpad-indicator,
-#custom-calendar,
 #custom-notification {
   color: #ddc7a1;
 }
