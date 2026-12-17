@@ -136,7 +136,7 @@
         mesa.drivers
         eden
 
-        nvtopPackages.amd
+        nvtop
         bitwig-studio
         prismlauncher
         openrgb-with-all-plugins

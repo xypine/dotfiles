@@ -138,7 +138,7 @@
 
       # Misc packages
       environment.systemPackages = with pkgs; [
-        nvtopPackages.amd
+        nvtop
         bitwig-studio
         prismlauncher
         # lutris

@@ -169,7 +169,7 @@
       ##############
       programs.firefox = {
         enable = true;
-        package = inputs.firefox.packages."${pkgs.system}".firefox-nightly-bin;
+        package = inputs.firefox.packages.${pkgs.stdenv.hostPlatform.system}.firefox-nightly-bin;
       };
       xdg.mime.defaultApplications = {
         "application/pdf" = "firefox-nightly.desktop";

@@ -152,7 +152,7 @@
         # C compiler
         zig
         # Personal nixvim config
-        inputs.nixvim.packages."${pkgs.system}".default
+        inputs.nixvim.packages.${pkgs.stdenv.hostPlatform.system}.default
         # # Homegrown calendar
         # inputs.olmonoko.packages."${pkgs.system}".olmonokod
         imagemagick

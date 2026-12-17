@@ -238,6 +238,7 @@
           programs.yazi = {
             enable = true;
             enableFishIntegration = true;
+            shellWrapperName = "yy";
             settings = {
               manager = {
                 sort_by = "natural";
