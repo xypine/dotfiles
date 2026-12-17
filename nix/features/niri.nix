@@ -81,6 +81,7 @@ let
         # --- Startup Applications ---
         spawn-at-startup = [
           [ "${niriBg}" ]
+          [ (lib.getExe pkgs.waybar) ]
           [ (lib.getExe' pkgs.swayosd "swayosd-server") ]
           [ "${niriIdle}" ]
           [ (lib.getExe pkgs.swaynotificationcenter) ]
