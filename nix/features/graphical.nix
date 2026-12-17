@@ -36,9 +36,6 @@
             "org.freedesktop.impl.portal.ScreenCast" = [ "wlr" ];
             "org.freedesktop.impl.portal.RemoteDesktop" = [ "wlr" ];
           };
-          niri = {
-            "org.freedesktop.impl.portal.ScreenCast" = [ "wlr" ];
-          };
         };
       };
       services.gnome.gnome-keyring.enable = true;
