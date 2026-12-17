@@ -151,8 +151,25 @@
         tmux
         # C compiler
         zig
-        # Personal nixvim config
-        inputs.nixvim.packages.${pkgs.stdenv.hostPlatform.system}.default
+        # Personal nixvim config (with transparent background to match terminal opacity)
+        (inputs.nixvim.packages.${pkgs.stdenv.hostPlatform.system}.default.extend {
+          extraConfigLuaPost = ''
+            require('gruvbox-material').setup({
+              italics = true,
+              contrast = "hard",
+              comments = {
+                italics = true,
+              },
+              background = {
+                transparent = true,
+              },
+              float = {
+                force_background = false,
+                background_color = nil,
+              },
+            })
+          '';
+        })
         # # Homegrown calendar
         # inputs.olmonoko.packages."${pkgs.system}".olmonokod
         imagemagick

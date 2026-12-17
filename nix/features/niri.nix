@@ -153,6 +153,16 @@ let
         window-rules = [
           {
             matches = [
+              { app-id = "(?i)^alacritty$"; }
+              { app-id = "^kitty$"; }
+            ];
+            draw-border-with-background = false;
+            background-effect = {
+              blur = true;
+            };
+          }
+          {
+            matches = [
               { app-id = "^pavucontrol(-qt)?$"; }
               { app-id = "^lxqt-policykit-agent$"; }
               {
