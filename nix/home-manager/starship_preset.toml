@@ -8,8 +8,7 @@ $hostname\
 [](bg:color_yellow fg:color_orange)\
 $directory\
 [](fg:color_yellow bg:color_aqua)\
-$git_branch\
-$git_status\
+$vcs\
 [](fg:color_aqua bg:color_blue)\
 $c\
 $rust\
@@ -93,6 +92,11 @@ truncation_symbol = "…/"
 "Pictures" = " "
 "Developer" = "󰲋 "
 
+[vcs]
+order = ["jj", "git"]
+git_modules = "$git_branch$git_status"
+jj_modules = "$jj_change$jj_bookmark$jj_status"
+
 [git_branch]
 symbol = ""
 style = "bg:color_aqua"
@@ -101,6 +105,21 @@ format = '[[ $symbol $branch ](fg:color_fg0 bg:color_aqua)]($style)'
 [git_status]
 style = "bg:color_aqua"
 format = '[[($all_status$ahead_behind )](fg:color_fg0 bg:color_aqua)]($style)'
+
+[jj_change]
+format = '[ jj $change ](fg:color_fg0 bg:color_aqua)'
+prefix_style = "bold fg:color_fg0 bg:color_aqua"
+suffix_style = "dimmed fg:color_fg0 bg:color_aqua"
+change_offset_style = "bold fg:color_fg0 bg:color_aqua"
+
+[jj_bookmark]
+symbol = " "
+style = "fg:color_fg0 bg:color_aqua"
+format = '[$symbol$bookmark(@$remote)$diverged( \(+$overflow_count others\)) ]($style)'
+
+[jj_status]
+style = "fg:color_fg0 bg:color_aqua"
+format = '[($all )]($style)'
 
 [nodejs]
 symbol = ""
