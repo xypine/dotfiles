@@ -91,6 +91,8 @@
         targets = {
           plymouth.enable = false;
           console.enable = false;
+          # Avoids global gtksourceview4 overlay that invalidates inkscape's binary cache
+          gtksourceview.enable = false;
         };
       };
 
