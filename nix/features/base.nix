@@ -153,6 +153,10 @@
         zig
         # Personal nixvim config (with transparent background to match terminal opacity)
         (inputs.nixvim.packages.${pkgs.stdenv.hostPlatform.system}.default.extend {
+          plugins.lsp.servers.vtsls = {
+            enable = true;
+            settings.vtsls.autoUseWorkspaceTsdk = true;
+          };
           extraConfigLuaPost = ''
             require('gruvbox-material').setup({
               italics = true,
