@@ -101,7 +101,6 @@
             gnupg
             moreutils # Required for clipboard manager to work (contains ifne)
             libqalculate # Fancy calculator
-            direnv # Automatic per-directory environments
             devenv # Ergonomic dev-environments
 
             # nix related
@@ -352,6 +351,12 @@
             settings = (with builtins; fromTOML (readFile ./starship_preset.toml)) // {
               palette = lib.mkForce "gruvbox_dark";
             };
+          };
+
+          # Automatic per-directory environments
+          programs.direnv = {
+            enable = true;
+            nix-direnv.enable = true;
           };
 
           programs.rofi = {
